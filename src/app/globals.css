@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 224 71.4% 4.1%;
+    --card: 0 0% 100%;
+    --card-foreground: 224 71.4% 4.1%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 71.4% 4.1%;
+    --primary: 262.1 83.3% 57.8%;
+    --primary-foreground: 210 20% 98%;
+    --secondary: 220 14.3% 95.9%;
+    --secondary-foreground: 220.9 39.3% 11%;
+    --muted: 220 14.3% 95.9%;
+    --muted-foreground: 220 8.9% 46.1%;
+    --accent: 220 14.3% 95.9%;
+    --accent-foreground: 220.9 39.3% 11%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 262.1 83.3% 57.8%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    /* Rocketseat Dark Palette */
+    --background: 240 6% 4%;            /* #09090a - Deep Background */
+    --foreground: 240 5% 96%;           /* #e1e1e6 - Primary Text */
+    --card: 240 6% 7%;                 /* #121214 - Surfaces */
+    --card-foreground: 240 5% 96%;
+    --popover: 240 6% 7%;
+    --popover-foreground: 240 5% 96%;
+    --primary: 258 74% 62%;             /* #8257e5 - Rocket Purple */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 4% 13%;            /* #202024 - Secondary */
+    --secondary-foreground: 240 5% 96%;
+    --muted: 240 4% 13%;
+    --muted-foreground: 240 4% 68%;     /* #a8a8b3 - Secondary Text */
+    --accent: 258 74% 62% / 0.15;
+    --accent-foreground: 258 74% 62%;
+    --destructive: 355 88% 66%;         /* #f75a68 - Rocket Red */
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 4% 20%;               /* #323238 - Borders */
+    --input: 240 4% 18%;                /* #29292e - Inputs */
+    --ring: 258 74% 62%;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-card/60 backdrop-blur-md border border-white/5;
+  }
+  
+  .purple-glow {
+    box-shadow: 0 0 50px -12px rgba(130, 87, 229, 0.4);
+  }
+}
